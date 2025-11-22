@@ -14,7 +14,5 @@ urlpatterns = [
     re_path("^paciente/create/$",views.PacienteCreate.as_view(success_url="/pacientes/"),name="paciente_create"),
     re_path("^paciente/(?P<pk>\d+)/update/$",views.PacienteUpdate.as_view(success_url="/pacientes/"),name="paciente_update"),
     re_path("^paciente/(?P<pk>\d+)/delete/$",views.PacienteDelete.as_view(success_url="/pacientes/"),name="paciente_delete"),
-
     path("accounts/",include("accounts.urls")),
-    path("accounts/",include("django.contrib.auth.urls"))
 ]
