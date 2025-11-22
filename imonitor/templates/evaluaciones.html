@@ -1,0 +1,41 @@
+{% extends  'base.html' %}
+
+{% block content %}
+  <h1>Evaluaciones del Paciente</h1>
+  <table class="table table-striped">
+    <thead class="table-primary">
+      <tr>
+        <th scope="col">#</th>
+        <th scope="col">&nbsp;</th>
+        <th scope="col">&nbsp;</th>
+        <th score="col">Paciente</th>
+        <th scope="col">Fecha</th>
+        <th scope="col">Parametro1</th>
+        <th scope="col">Valor1</th>
+        <th scope="col">Parametro2</th>
+        <th scope="col">Valor2</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for evaluacion in evaluaciones %}
+        <tr>
+          <th scope="row"><a class="icon-link" href="/evaluacion/{{ evaluacion.id }}/"><i class="bi-search"></i></a></th>
+          <th scope="row"><a class="icon-link" href="/evaluacion/{{ evaluacion.id }}/update/"><i class="bi-pencil"></i></a></th>
+          <th scope="row"><a class="icon-link" href="/evaluacion/{{ evaluacion.id }}/delete/"><i class="bi-trash"></i></a></th>
+          <td>Paciente1</td>          
+          <td>{{evaluacion.fecha}}</td>
+          <td>{{evaluacion.parametro1}}</td>
+          <td>{{evaluacion.valor1}}</td>
+          <td>{{evaluacion.parametro2}}</td>
+          <td>{{evaluacion.valor2}}</td>
+        </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  <div class="container">
+    <div class="col text-center">
+      <button type="button" class="btn btn-primary"><a href="{% url 'evaluacion_create' %}" style="color:inherit">Agregar</a></button>
+      <button type="button" class="btn btn-primary"><a href="{% url 'index' %}" style="color:inherit">Volver</a></button>
+    </div>
+  </div>
+{% endblock %}

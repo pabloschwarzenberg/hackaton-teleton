@@ -1,0 +1,31 @@
+{% extends  'base.html' %}
+
+{% block content %}
+  <h1>Pacientes</h1>
+  <table class="table table-striped">
+    <thead class="table-primary">
+      <tr>
+        <th scope="col">#</th>
+        <th scope="col">&nbsp;</th>
+        <th scope="col">&nbsp;</th>
+        <th score="col">Nombre</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for paciente in pacientes %}
+        <tr>
+          <th scope="row"><a class="icon-link" href="/paciente/{{ paciente.id }}/"><i class="bi-search"></i></a></th>
+          <th scope="row"><a class="icon-link" href="/paciente/{{ paciente.id }}/update/"><i class="bi-pencil"></i></a></th>
+          <th scope="row"><a class="icon-link" href="/paciente/{{ paciente.id }}/delete/"><i class="bi-trash"></i></a></th>   
+          <td>{{paciente.nombre}}</td>
+        </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  <div class="container">
+    <div class="col text-center">
+      <button type="button" class="btn btn-primary"><a href="{% url 'paciente_create' %}" style="color:inherit">Agregar</a></button>
+      <button type="button" class="btn btn-primary"><a href="{% url 'index' %}" style="color:inherit">Volver</a></button>
+    </div>
+  </div>
+{% endblock %}

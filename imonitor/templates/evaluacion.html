@@ -1,0 +1,16 @@
+{%extends 'base.html' %}
+
+{% block content %}
+
+<div class="jumbotron">
+    <h1 class="display-4">{{evaluacion.paciente.nombre}}</h1>
+    <p class="lead">{{evaluacion.fecha}}</p>
+    <p class="lead">{{evaluacion.parametro1}}</p>
+    <p class="lead">{{evaluacion.valor1}}</p>
+    <p class="lead">{{evaluacion.parametro2}}</p>
+    <p class="lead">{{evaluacion.valor2}}</p>
+    <a class="btn btn-primary btn-lg" href="#" role="button">Ingresar</a>
+    <a class="btn btn-primary btn-lg" href="/problemas" role="button">Volver</a>
+</div>
+
+{% endblock %}

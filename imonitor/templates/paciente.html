@@ -1,0 +1,12 @@
+{%extends 'base.html' %}
+
+{% block content %}
+
+<div class="jumbotron">
+    <p class="lead">{{paciente.rut}}</p>
+    <p class="lead">{{paciente.nombre}}</p>
+    <a class="btn btn-primary btn-lg" href="#" role="button">Ingresar</a>
+    <a class="btn btn-primary btn-lg" href="/pacientes" role="button">Volver</a>
+</div>
+
+{% endblock %}

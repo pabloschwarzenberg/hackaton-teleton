@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+
+{% block content %}
+{% if user.is_authenticated %}
+    <h2>Bienvenido, para comenzar ingresa a la opción practicar.</h2>
+{% else %}
+    <h2>Para acceder al sistema debes autenticarte o registrarte.</h2>
+{% endif %}
+{% endblock %}
